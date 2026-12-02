@@ -190,7 +190,7 @@ function settings(){
  <p style="margin-top:8px">「システム」はスマホのライト／ダークモードの設定に自動で合わせます。</p>
  <h3>背景の色</h3><div class="sw">${BGS.map((b,k)=>`<button data-b="${k}" aria-pressed="${cfg.bg===k}" style="background:linear-gradient(135deg,${b.l} 50%,${b.d} 50%)">${b.n}</button>`).join("")}</div>
  <div class="prev" aria-hidden="true"><i></i><b style="background:var(--ok)"></b><b style="background:var(--ng)"></b></div>
- <h3>記録</h3><button class="seg-r" id="rs" style="width:100%;min-height:48px;background:var(--line);color:var(--ng)">記録と×の回数をリセット</button><p id="rsm" style="margin-top:8px"></p></div>`;
+ <h3>記録</h3><button class="seg-r" id="rs" style="width:100%;min-height:48px;background:var(--line);color:var(--ng)">記録と×の回数をリセット</button><p id="rsm" style="margin-top:8px"></p><p style="margin-top:18px;text-align:center">バージョン 1.3（12月2日 更新）</p></div>`;
  document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{cfg.theme=b.dataset.t;put("tango-set-v1",cfg);applyCfg();settings()});
  document.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{cfg.bg=+b.dataset.b;put("tango-set-v1",cfg);applyCfg();settings()});
  let armed=false;$("rs").onclick=()=>{if(!armed){armed=true;$("rs").textContent="もう一度押すとリセットします";$("rsm").textContent="この操作は元に戻せません。";return}
