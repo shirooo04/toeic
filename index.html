@@ -139,6 +139,7 @@ td:last-child{text-align:right;color:var(--ng);white-space:nowrap;font-size:13px
 <symbol id="reportto" viewBox="0 0 200 140"><rect x="70" y="10" width="60" height="40" rx="8" fill="#3a3f4b"/><text x="100" y="38" font-family="Outfit" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">A</text><path d="M100 50v22M50 72h100M50 72v14M150 72v14" stroke="#3a3f4b" stroke-width="4" fill="none"/><rect x="22" y="86" width="56" height="40" rx="8" fill="#e4572e"/><text x="50" y="112" font-family="Zen Kaku Gothic New" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">部下</text><rect x="122" y="86" width="56" height="40" rx="8" fill="#9cc6e0"/></symbol>
 <symbol id="shipping" viewBox="0 0 200 140"><rect x="14" y="40" width="110" height="66" rx="4" fill="#e4572e"/><path d="M124 58h36l26 28v20h-62z" fill="#3a3f4b"/><rect x="134" y="64" width="22" height="18" fill="#8fd3ff"/><circle cx="46" cy="110" r="14" fill="#222"/><circle cx="46" cy="110" r="6" fill="#ccc"/><circle cx="156" cy="110" r="14" fill="#222"/><circle cx="156" cy="110" r="6" fill="#ccc"/><rect x="40" y="56" width="34" height="30" fill="#d9a066"/><path d="M40 66h34M57 56v10" stroke="#a46a33" stroke-width="3"/><g stroke="#9aa" stroke-width="3" stroke-linecap="round"><path d="M2 60h6M0 76h8M2 92h6"/></g></symbol>
 <symbol id="initiative" viewBox="0 0 200 140"><path d="M100 10c22 14 30 44 22 76H78c-8-32 0-62 22-76z" fill="#fff" stroke="#3a3f4b" stroke-width="4"/><circle cx="100" cy="48" r="12" fill="#8fd3ff" stroke="#3a3f4b" stroke-width="3"/><path d="M78 86l-18 20 22-6zM122 86l18 20-22-6z" fill="#e4572e"/><path d="M88 92q12 40 24 0z" fill="#ffc93c"/><g stroke="#ffc93c" stroke-width="3" stroke-linecap="round"><path d="M40 30l8 6M160 30l-8 6M30 70h10M170 70h-10"/></g></symbol>
+<symbol id="outline" viewBox="0 0 200 140"><rect x="50" y="10" width="100" height="122" rx="6" fill="#fff" stroke="#3a3f4b" stroke-width="4"/><rect x="64" y="24" width="56" height="10" rx="3" fill="#3a3f4b"/><g fill="#e4572e"><circle cx="70" cy="56" r="5"/><circle cx="70" cy="80" r="5"/><circle cx="70" cy="104" r="5"/></g><g stroke="#9aa" stroke-width="5" stroke-linecap="round"><path d="M84 56h50M84 80h40M84 104h46"/></g><circle cx="150" cy="104" r="22" fill="none" stroke="#2f6fd6" stroke-width="5"/><path d="M166 120l18 16" stroke="#2f6fd6" stroke-width="7" stroke-linecap="round"/></symbol>
 </defs>
 </svg>
 <script>
@@ -157,7 +158,8 @@ const W=[
 {id:"value",en:"value",ja:"〜を評価する",ex:"We value your feedback.",exj:"お客様のご意見を大切にしています（評価しています）。",g:1},
 {id:"reportto",en:"report to A",ja:"Aの部下である",ex:"Ms. Kim reports to the sales director.",exj:"キムさんは営業部長の部下だ。",g:1},
 {id:"shipping",en:"shipping",ja:"配送",ex:"Shipping is free for orders over $50.",exj:"50ドル以上の注文は配送無料。",g:2},
-{id:"initiative",en:"initiative",ja:"新たな取り組み",ex:"The company launched a new recycling initiative.",exj:"その会社はリサイクルの新たな取り組みを始めた。",g:1}
+{id:"initiative",en:"initiative",ja:"新たな取り組み",ex:"The company launched a new recycling initiative.",exj:"その会社はリサイクルの新たな取り組みを始めた。",g:1},
+{id:"outline",en:"outline",ja:"概要",ex:"Please read the outline of the project before the meeting.",exj:"会議の前にプロジェクトの概要を読んでください。",g:2}
 ];
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
 const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
@@ -190,7 +192,7 @@ function settings(){
  <p style="margin-top:8px">「システム」はスマホのライト／ダークモードの設定に自動で合わせます。</p>
  <h3>背景の色</h3><div class="sw">${BGS.map((b,k)=>`<button data-b="${k}" aria-pressed="${cfg.bg===k}" style="background:linear-gradient(135deg,${b.l} 50%,${b.d} 50%)">${b.n}</button>`).join("")}</div>
  <div class="prev" aria-hidden="true"><i></i><b style="background:var(--ok)"></b><b style="background:var(--ng)"></b></div>
- <h3>記録</h3><button class="seg-r" id="rs" style="width:100%;min-height:48px;background:var(--line);color:var(--ng)">記録と×の回数をリセット</button><p id="rsm" style="margin-top:8px"></p><p style="margin-top:18px;text-align:center">バージョン 1.3（12月2日 更新）</p></div>`;
+ <h3>記録</h3><button class="seg-r" id="rs" style="width:100%;min-height:48px;background:var(--line);color:var(--ng)">記録と×の回数をリセット</button><p id="rsm" style="margin-top:8px"></p><p style="margin-top:18px;text-align:center">バージョン 1.4（12月2日 更新）</p></div>`;
  document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{cfg.theme=b.dataset.t;put("tango-set-v1",cfg);applyCfg();settings()});
  document.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{cfg.bg=+b.dataset.b;put("tango-set-v1",cfg);applyCfg();settings()});
  let armed=false;$("rs").onclick=()=>{if(!armed){armed=true;$("rs").textContent="もう一度押すとリセットします";$("rsm").textContent="この操作は元に戻せません。";return}
