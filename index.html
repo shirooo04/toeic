@@ -162,6 +162,7 @@ td:last-child{text-align:right;color:var(--ng);white-space:nowrap;font-size:13px
 <symbol id="firm" viewBox="0 0 200 140"><rect x="50" y="16" width="100" height="116" fill="#4a5a6a"/><g fill="#9cc6e0"><rect x="62" y="28" width="16" height="14"/><rect x="92" y="28" width="16" height="14"/><rect x="122" y="28" width="16" height="14"/><rect x="62" y="54" width="16" height="14"/><rect x="92" y="54" width="16" height="14"/><rect x="122" y="54" width="16" height="14"/><rect x="62" y="80" width="16" height="14"/><rect x="122" y="80" width="16" height="14"/></g><rect x="88" y="104" width="24" height="28" fill="#2b2f33"/><rect x="62" y="6" width="76" height="14" rx="3" fill="#e4572e"/><text x="100" y="17" font-family="Outfit" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">COMPANY</text></symbol>
 <symbol id="forsale" viewBox="0 0 200 140"><path d="M40 70l50-40 50 40v62H40z" fill="#e8e1d4" stroke="#3a3f4b" stroke-width="3"/><path d="M34 74l56-46 56 46" fill="none" stroke="#c0392b" stroke-width="6"/><rect x="80" y="96" width="20" height="36" fill="#8a5a3b"/><rect x="108" y="86" width="20" height="18" fill="#9cc6e0"/><path d="M162 132V60" stroke="#3a3f4b" stroke-width="4"/><rect x="138" y="62" width="58" height="32" rx="3" fill="#c0392b"/><text x="167" y="77" font-family="Outfit" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">FOR</text><text x="167" y="90" font-family="Outfit" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">SALE</text></symbol>
 <symbol id="quitewhile" viewBox="0 0 200 140"><circle cx="74" cy="72" r="50" fill="#fff" stroke="#3a3f4b" stroke-width="5"/><path d="M74 72V36M74 72l26 14" stroke="#3a3f4b" stroke-width="5" stroke-linecap="round"/><path d="M74 22a50 50 0 0148 38" fill="none" stroke="#e4572e" stroke-width="8"/><path d="M140 30h40l-16 30 16 30h-40l16-30z" fill="#ffe27a" stroke="#3a3f4b" stroke-width="3"/><path d="M150 84h20l-10-12z" fill="#d9a900"/></symbol>
+<symbol id="expire" viewBox="0 0 200 140"><rect x="22" y="30" width="120" height="78" rx="10" fill="#2f6fd6"/><rect x="22" y="46" width="120" height="14" fill="#3a3f4b"/><rect x="34" y="72" width="40" height="8" rx="2" fill="#9cc6e0"/><text x="104" y="98" font-family="Outfit" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">04/26</text><circle cx="150" cy="96" r="30" fill="#fff" stroke="#c0392b" stroke-width="5"/><path d="M134 80l32 32M166 80l-32 32" stroke="#c0392b" stroke-width="6" stroke-linecap="round"/></symbol>
 </defs>
 </svg>
 <script>
@@ -202,7 +203,8 @@ const W=[
 {id:"aisle",ip:"aɪl",en:"aisle",ja:"通路",ex:"Shoppers are walking down the aisle.",exj:"買い物客が通路を歩いている。",g:4},
 {id:"firm",ip:"fɜːrm",en:"firm",ja:"会社",ex:"She works for a law firm.",exj:"彼女は法律事務所（会社）で働いている。",g:4},
 {id:"forsale",ip:"fər ˈseɪl",en:"for sale",ja:"売りに出した",ex:"The building is currently for sale.",exj:"その建物は現在売りに出されている。",g:4},
-{id:"quitewhile",ip:"fər ˈkwaɪt ə ˈwaɪl",en:"for quite a while",ja:"かなり長い間",ex:"I haven't seen him for quite a while.",exj:"かなり長い間、彼に会っていない。",g:4}
+{id:"quitewhile",ip:"fər ˈkwaɪt ə ˈwaɪl",en:"for quite a while",ja:"かなり長い間",ex:"I haven't seen him for quite a while.",exj:"かなり長い間、彼に会っていない。",g:4},
+{id:"expire",ip:"ɪkˈspaɪər",en:"expire",ja:"期限が切れる",ex:"Your membership will expire at the end of this month.",exj:"あなたの会員資格は今月末で期限が切れる。",g:4}
 ];
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
 const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
@@ -235,7 +237,7 @@ function settings(){
  <p style="margin-top:8px">「システム」はスマホのライト／ダークモードの設定に自動で合わせます。</p>
  <h3>背景の色</h3><div class="sw">${BGS.map((b,k)=>`<button data-b="${k}" aria-pressed="${cfg.bg===k}" style="background:linear-gradient(135deg,${b.l} 50%,${b.d} 50%)">${b.n}</button>`).join("")}</div>
  <div class="prev" aria-hidden="true"><i></i><b style="background:var(--ok)"></b><b style="background:var(--ng)"></b></div>
- <h3>記録</h3><button class="seg-r" id="rs" style="width:100%;min-height:48px;background:var(--line);color:var(--ng)">記録と×の回数をリセット</button><p id="rsm" style="margin-top:8px"></p><p style="margin-top:18px;text-align:center">バージョン 1.6（12月9日 更新）</p></div>`;
+ <h3>記録</h3><button class="seg-r" id="rs" style="width:100%;min-height:48px;background:var(--line);color:var(--ng)">記録と×の回数をリセット</button><p id="rsm" style="margin-top:8px"></p><p style="margin-top:18px;text-align:center">バージョン 1.7（12月9日 更新）</p></div>`;
  document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{cfg.theme=b.dataset.t;put("tango-set-v1",cfg);applyCfg();settings()});
  document.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{cfg.bg=+b.dataset.b;put("tango-set-v1",cfg);applyCfg();settings()});
  let armed=false;$("rs").onclick=()=>{if(!armed){armed=true;$("rs").textContent="もう一度押すとリセットします";$("rsm").textContent="この操作は元に戻せません。";return}
