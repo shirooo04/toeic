@@ -146,6 +146,13 @@ header{flex:none;min-height:44px}
 .hbtns{display:flex;gap:8px;align-items:center}
 @media(max-height:700px){.ja{font-size:22px!important;margin-bottom:6px!important}.ex{font-size:14px!important;padding-top:6px!important}.exj{font-size:12px!important}.en{margin:2px 0!important}#stage>.card{padding:16px 14px 12px}.bar{margin:8px 0 10px!important}.sign .ro{display:none}}
 @media(max-height:600px){.card .ex{display:none}.card::before{display:none}}
+.sign .no,.sign .go,.sign .band{transition:background-color .25s ease,border-color .25s ease}
+.route li i{transition:box-shadow .2s ease}
+.dep{transition:background-color .15s ease}
+.sign{contain:layout paint}
+.sign .info{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sign .kana{white-space:nowrap}
+@media(prefers-reduced-motion:no-preference){.sin.swap{animation:sw .22s ease-out}@keyframes sw{from{opacity:.25;transform:translateX(10px)}to{opacity:1;transform:none}}}
 @media(prefers-reduced-motion:no-preference){.flip{animation:fl .35s ease}@keyframes fl{from{transform:rotateY(80deg);opacity:.3}to{transform:none;opacity:1}}}
 </style>
 </head>
@@ -268,7 +275,7 @@ function settings(){
  <p style="margin-top:8px">「システム」はスマホのライト／ダークモードの設定に自動で合わせます。</p>
  <h3>背景の色</h3><div class="sw">${BGS.map((b,k)=>`<button data-b="${k}" aria-pressed="${cfg.bg===k}" style="background:linear-gradient(135deg,${b.l} 50%,${b.d} 50%)">${b.n}</button>`).join("")}</div>
  <div class="prev" aria-hidden="true"><i></i><b style="background:var(--ok)"></b><b style="background:var(--ng)"></b></div>
- <h3>記録</h3><button class="seg-r" id="rs" style="width:100%;min-height:48px;background:var(--line);color:var(--ng)">記録と×の回数をリセット</button><p id="rsm" style="margin-top:8px"></p><p style="margin-top:18px;text-align:center">バージョン 1.9（12月9日 更新）</p></div>`;
+ <h3>記録</h3><button class="seg-r" id="rs" style="width:100%;min-height:48px;background:var(--line);color:var(--ng)">記録と×の回数をリセット</button><p id="rsm" style="margin-top:8px"></p><p style="margin-top:18px;text-align:center">バージョン 2.0（12月9日 更新）</p></div>`;
  document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{cfg.theme=b.dataset.t;put("tango-set-v1",cfg);applyCfg();settings()});
  document.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{cfg.bg=+b.dataset.b;put("tango-set-v1",cfg);applyCfg();settings()});
  let armed=false;$("rs").onclick=()=>{if(!armed){armed=true;$("rs").textContent="もう一度押すとリセットします";$("rsm").textContent="この操作は元に戻せません。";return}
@@ -282,27 +289,46 @@ function stations(weak,clr){
  {k:"wk",kana:"苦手",ro:"WEAK WORDS",no:"W",c:"#d6336c",n:weak.length,info:weak.length?"×をつけた単語":"苦手な単語はまだありません",ok:weak.length>0,go:()=>start(weak,null)}]
  .concat(sets.map(s=>({k:"s"+s.g,kana:"ステージ"+s.g,ro:"STAGE "+s.g,no:String(s.g).padStart(2,"0"),c:colOf(s.g),n:s.ws.length,info:bestTxt(s),ok:true,clr:clr(s),go:()=>start(s.ws,s.g)})));
 }
+function signHTML(st,j){
+ const h=st[j],pv=st[j-1],nx=st[j+1];
+ return `<span class="no">ST<b>${h.no}</b></span>
+  <div class="sin"><div class="kana">${h.kana}</div><div class="ro">${h.ro}</div><div class="info">${h.n}語　${h.info}</div></div>
+  <button class="go" id="sg" ${h.ok?"":"disabled"}>スタート</button>
+  <div class="band"><button data-m="${pv?pv.k:""}" ${pv?"":"disabled"}>‹ ${pv?pv.kana:"前はありません"}</button><button data-m="${nx?nx.k:""}" ${nx?"":"disabled"}>${nx?nx.kana:"次はありません"} ›</button></div>`;
+}
+let ST=[];
+function bindMove(root){root.querySelectorAll("[data-m]").forEach(b=>{if(b.dataset.m)b.onclick=()=>moveTo(b.dataset.m)})}
+function centerRoute(smooth){const hr=document.querySelector(".route li.here"),rt=document.querySelector(".route");if(hr&&rt){const x=hr.offsetLeft-rt.clientWidth/2+hr.clientWidth/2;smooth&&rt.scrollTo?rt.scrollTo({left:x,behavior:"smooth"}):rt.scrollLeft=x}}
+function moveTo(k){
+ if(k===sel)return;sel=k;
+ const j=ST.findIndex(x=>x.k===sel);if(j<0)return;const h=ST[j];
+ document.documentElement.style.setProperty("--lc",h.c);
+ const sg=document.querySelector(".sign");
+ sg.innerHTML=signHTML(ST,j);bindMove(sg);$("sg").onclick=h.go;
+ const inn=sg.querySelector(".sin");if(inn){inn.classList.remove("swap");void inn.offsetWidth;inn.classList.add("swap")}
+ document.querySelectorAll(".dep[data-m]").forEach(r=>r.classList.toggle("sel",r.dataset.m===sel));
+ document.querySelectorAll(".route li").forEach(r=>r.classList.toggle("here",r.dataset.m===sel));
+ const bd=document.querySelector(".board"),row=document.querySelector(".dep.sel");
+ if(bd&&row){const t=row.offsetTop,bt=bd.scrollTop,bh=bd.clientHeight;if(t<bt+30)bd.scrollTop=t-30;else if(t+row.offsetHeight>bt+bh)bd.scrollTop=t+row.offsetHeight-bh}
+ centerRoute(true);
+}
 function home(){
  cur=null;$("barw").style.display="none";document.body.className="";
  $("hd").innerHTML=`<h1>マイ英単語帳</h1><span class="hr"><span class="cnt">${W.length}語</span><button class="gear" id="ls" aria-label="単語一覧"><svg viewBox="0 0 24 24" aria-hidden="true" fill="#fff"><rect x="3" y="5" width="3" height="3" rx="1"/><rect x="8" y="5.5" width="13" height="2" rx="1"/><rect x="3" y="10.5" width="3" height="3" rx="1"/><rect x="8" y="11" width="13" height="2" rx="1"/><rect x="3" y="16" width="3" height="3" rx="1"/><rect x="8" y="16.5" width="13" height="2" rx="1"/></svg></button><button class="gear" id="gr" aria-label="設定">${GEAR}</button></span>`;$("gr").onclick=settings;$("ls").onclick=listView;
  const weak=W.filter(w=>miss[w.id]);
  const clr=s=>best[s.g]===s.ws.length;
- const st=stations(weak,clr);
+ const st=stations(weak,clr);ST=st;
  if(sel==null||!st.some(x=>x.k===sel)){const f=sets.find(s=>!clr(s))||sets[sets.length-1];sel="s"+f.g}
- const j=st.findIndex(x=>x.k===sel),h=st[j],pv=st[j-1],nx=st[j+1];
+ const j=st.findIndex(x=>x.k===sel),h=st[j];
  document.documentElement.style.setProperty("--lc",h.c);
- const sign=`<div class="sign slide"><span class="no">ST<b>${h.no}</b></span>
-  <div class="kana">${h.kana}</div><div class="ro">${h.ro}</div><div class="info">${h.n}語　${h.info}</div>
-  <button class="go" id="sg" ${h.ok?"":"disabled"}>スタート</button>
-  <div class="band"><button data-m="${pv?pv.k:""}" ${pv?"":"disabled"}>‹ ${pv?pv.kana:"前はありません"}</button><button data-m="${nx?nx.k:""}" ${nx?"":"disabled"}>${nx?nx.kana:"次はありません"} ›</button></div></div>`;
+ const sign=`<div class="sign">${signHTML(st,j)}</div>`;
  const rows=st.map(x=>`<button class="dep ${x.clr?"clr":""} ${x.k===sel?"sel":""}" data-m="${x.k}"><span class="ty" style="color:${x.c}"></span><span>${x.k[0]==="s"?x.ro:x.kana}</span><span class="r">${x.n}語</span><span class="st">${x.k[0]==="s"?x.info:(x.ok?"":"なし")}</span></button>`);
  const board=`<div class="board"><div class="bh"><span></span><span>ST</span><span style="text-align:end">語数</span><span style="text-align:end">記録</span></div>${rows.join("")}</div>`;
- const route=`<div class="route"><ol>${st.filter(x=>x.k[0]==="s").map(x=>`<li class="${x.clr?"done":""} ${x.k===sel?"here":""}" data-m="${x.k}" style="--c:${x.c}"><i></i>${x.k[0]==="s"?x.ro:x.kana}</li>`).join("")}</ol></div>`;
+ const route=`<div class="route"><ol>${st.filter(x=>x.k[0]==="s").map(x=>`<li class="${x.clr?"done":""} ${x.k===sel?"here":""}" data-m="${x.k}" style="--c:${x.c}"><i></i>${x.ro}</li>`).join("")}</ol></div>`;
  $("stage").innerHTML='<div class="roof"></div>'+sign+board+route;
  $("sg").onclick=h.go;
- document.querySelectorAll("[data-m]").forEach(b=>{if(b.dataset.m)b.onclick=()=>{sel=b.dataset.m;home();window.scrollTo({top:0,behavior:"smooth"})}});
- const hr=document.querySelector(".route li.here"),rt=document.querySelector(".route");if(hr&&rt)rt.scrollLeft=hr.offsetLeft-rt.clientWidth/2+hr.clientWidth/2;
- list();
+ bindMove($("stage"));
+ centerRoute(false);
 }
 function start(list,g){cur=g;document.body.className="";deck=shuffle(list);i=0;ok=0;ng=[];$("barw").style.display="";show()}
 function hdr(){$("hd").innerHTML=`<button class="hbtn" id="hm">ホーム</button><span class="cnt">${Math.min(i+1,deck.length)} / ${deck.length}</span>`;$("hm").onclick=home;$("bar").style.width=(i/deck.length*100)+"%"}
